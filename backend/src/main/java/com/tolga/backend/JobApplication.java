@@ -7,7 +7,7 @@ import java.time.LocalDate;
 public class JobApplication {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
     @Column(nullable = false)
     private String company;
     @Column(nullable = false)
@@ -21,8 +21,9 @@ public class JobApplication {
     @Enumerated(EnumType.STRING)
     private ApplicationStatus status;
     private LocalDate dateApplied;
+    private LocalDate lastResponseDate;
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
@@ -80,5 +81,13 @@ public class JobApplication {
 
     public void setDateApplied(LocalDate dateApplied) {
         this.dateApplied = dateApplied;
+    }
+
+    public LocalDate getLastResponseDate() {
+        return lastResponseDate;
+    }
+
+    public void setLastResponseDate(LocalDate lastResponseDate) {
+        this.lastResponseDate = lastResponseDate;
     }
 }
