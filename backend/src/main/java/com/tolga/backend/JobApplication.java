@@ -1,6 +1,10 @@
 package com.tolga.backend;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
 import java.time.LocalDate;
 
 @Entity
@@ -8,8 +12,12 @@ public class JobApplication {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @NotBlank
+    @Size(max = 255)
     @Column(nullable = false)
     private String company;
+    @NotBlank
+    @Size(max = 255)
     @Column(nullable = false)
     private String position;
     @Column(columnDefinition = "text")
@@ -17,8 +25,9 @@ public class JobApplication {
     @Column(columnDefinition = "text")
     private String notes;
     private boolean bookmarked;
-    @Column(nullable = false)
+    @NotNull
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private ApplicationStatus status;
     private LocalDate dateApplied;
     private LocalDate lastResponseDate;

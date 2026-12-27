@@ -1,5 +1,6 @@
 package com.tolga.backend;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -27,12 +28,12 @@ public class JobApplicationController {
     }
 
     @PostMapping
-    public JobApplication save(@RequestBody JobApplication jobApplication) {
+    public JobApplication save(@Valid @RequestBody JobApplication jobApplication) {
         return jobApplicationRepository.save(jobApplication);
     }
 
     @PutMapping("/{id}")
-    public JobApplication update(@RequestBody JobApplication jobApplication, @PathVariable Long id) {
+    public JobApplication update(@Valid @RequestBody JobApplication jobApplication, @PathVariable Long id) {
         JobApplication updateJobApplication = findById(id);
         updateJobApplication.setCompany(jobApplication.getCompany());
         updateJobApplication.setPosition(jobApplication.getPosition());
