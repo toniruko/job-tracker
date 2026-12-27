@@ -1,6 +1,7 @@
 # Job Tracker
 
 ONE OR TWO SENTENCES: WHAT DOES THE APP DO, AND WHY ARE YOU BUILDING IT?
+This will be a web application one day, which tracks job applications. It can bookmark them and it tracks whether a job application is sent, offered a job or rejected and so on and so forth. Many features to come. toniruko.
 
 **Status:** in development. The backend API comes first, the frontend follows.
 
