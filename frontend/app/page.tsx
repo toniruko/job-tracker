@@ -1,20 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { revalidatePath } from "next/cache";
+import { JobApplication } from "@/app/types";
 
-type ApplicationStatus = "SAVED" | "APPLIED" | "INTERVIEW" | "OFFER" | "REJECTED" | "GHOSTED";
-
-type JobApplication = {
-  id: number;
-  company: string;
-  position: string;
-  jobUrl: string | null;
-  notes: string | null;
-  bookmarked: boolean;
-  status: ApplicationStatus;
-  dateApplied: string | null;
-  lastResponseDate: string | null;
-};
 
 async function deleteJobApplication(formData: FormData) {
   "use server";
@@ -51,6 +39,7 @@ async function JobApplicationList() {
                   <input type="hidden" name="id" value={jobApplication.id} />
                   <button type="submit" className="text-red-600">Delete</button>
                 </form>
+                <Link href={`/applications/${jobApplication.id}/edit`}>Edit</Link>
               </div>
             </li>
         ))}

@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 
+
 async function createJobApplication(formData: FormData) {
     "use server";
 
