@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import Link from "next/link";
+import JobApplicationForm from "@/app/applications/JobApplicationForm";
 
 
 async function createJobApplication(formData: FormData) {
@@ -28,55 +28,9 @@ async function createJobApplication(formData: FormData) {
 
 export default function NewJobApplicationPage() {
     return (
-        <form action={createJobApplication} className="mx-auto max-w-xl space-y-4 p-8">
+        <main className="mx-auto max-w-xl p-8">
             <h1 className="text-3xl font-bold">New Job Application</h1>
-            <label className="block">
-                Company
-                <input name="company" required className="mt-1 w-full rounded border p-2" />
-            </label>
-            <label className="block">
-                Position
-                <input name="position" required className="mt-1 w-full rounded border p-2" />
-            </label>
-            <label className="block">
-                Job URL
-                <input name="jobUrl" type="url" className="mt-1 w-full rounded border p-2" />
-            </label>
-            <label className="block">
-                Notes
-                <textarea name="notes" rows={4} className="mt-1 w-full rounded border p-2" />
-            </label>
-            <label className="flex items-center gap-2">
-                <input name="bookmarked" type="checkbox" />
-                Save job for later
-            </label>
-            <label className="block">
-                Job Status
-                <select name="status" className="mt-1 w-full rounded border p-2">
-                    <option value="SAVED">New Vacancy</option>
-                    <option value="APPLIED">Already applied</option>
-                    <option value="INTERVIEW">Got interviewed</option>
-                    <option value="OFFER">Got an offer</option>
-                    <option value="REJECTED">Got rejected</option>
-                    <option value="GHOSTED">Got ghosted</option>
-                </select>
-            </label>
-            <label className="block">
-                Date Applied
-                <input name="dateApplied" type="date" className="mt-1 w-full rounded border p-2" />
-            </label>
-            <label className="block">
-                Last Response Date
-                <input name="lastResponseDate" type="date" className="mt-1 w-full rounded border p-2" />
-            </label>
-            <div className="flex gap-2">
-                <button type="submit" className="rounded bg-blue-600 px-4 py-2 text-white">
-                    Save
-                </button>
-                <Link href="/" className="px-4 py-2">
-                    Cancel
-                </Link>
-            </div>
-        </form>
-    )
+            <JobApplicationForm action={createJobApplication} />
+        </main>
+    );
 }
