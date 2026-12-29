@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { revalidatePath } from "next/cache";
 
 type ApplicationStatus = "SAVED" | "APPLIED" | "INTERVIEW" | "OFFER" | "REJECTED" | "GHOSTED";
 
@@ -15,6 +16,20 @@ type JobApplication = {
   lastResponseDate: string | null;
 };
 
+async function deleteJobApplication(formData: FormData) {
+  "use server";
+
+  const id = formData.get("id");
+  const response = await fetch(`http://localhost:8080/api/applications/${id}`, {
+    method: "DELETE",
+  });
+
+  if (!response.ok) {
+    throw new Error("Could not delete the job application");
+  }
+  revalidatePath("/");
+}
+
 async function JobApplicationList() {
   const response = await fetch("http://localhost:8080/api/applications", {
     cache: "no-store",
@@ -28,9 +43,15 @@ async function JobApplicationList() {
   return (
       <ul className="mt-6 space-y-2">
         {jobApplications.map((jobApplication) => (
-            <li key={jobApplication.id} className="flex justify-between rounded border p-4">
-              {jobApplication.position} at {jobApplication.company}
-              <span>{jobApplication.status}</span>
+            <li key={jobApplication.id} className="flex items-center justify-between gap-4 rounded border p-4">
+              <span>{jobApplication.position} - {jobApplication.company}</span>
+              <div className="flex shrink-0 items-center gap-4">
+                <span>{jobApplication.status}</span>
+                <form action={deleteJobApplication}>
+                  <input type="hidden" name="id" value={jobApplication.id} />
+                  <button type="submit" className="text-red-600">Delete</button>
+                </form>
+              </div>
             </li>
         ))}
       </ul>
