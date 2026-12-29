@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 type ApplicationStatus = "SAVED" | "APPLIED" | "INTERVIEW" | "OFFER" | "REJECTED" | "GHOSTED";
 
 type JobApplication = {
@@ -12,23 +14,31 @@ type JobApplication = {
   lastResponseDate: string | null;
 };
 
-export default async function Home() {
+async function JobApplicationList() {
   const response = await fetch("http://localhost:8080/api/applications", {
     cache: "no-store",
   });
-  const applications: JobApplication[] = await response.json();
+  const jobApplications: JobApplication[] = await response.json();
 
   return (
-    <main className="mx-auto max-w-4xl p-8">
-      <h1 className="text-3xl font-bold">Job Tracker</h1>
       <ul className="mt-6 space-y-2">
-        {applications.map((application) => (
-            <li key={application.id} className="flex justify-between rounded border p-4">
-            {application.position} at {application.company}
-              <span>{application.status}</span>
+        {jobApplications.map((jobApplication) => (
+            <li key={jobApplication.id} className="flex justify-between rounded border p-4">
+              {jobApplication.position} at {jobApplication.company}
+              <span>{jobApplication.status}</span>
             </li>
         ))}
       </ul>
-    </main>
+  );
+}
+
+export default function Home() {
+  return (
+      <main className="mx-auto max-w-4xl p-8">
+        <h1 className="text-3xl font-bold">Job Applications</h1>
+        <Suspense fallback={<p>Loading...</p>}>
+          <JobApplicationList />
+        </Suspense>
+      </main>
   );
 }
