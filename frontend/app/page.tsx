@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 
 type ApplicationStatus = "SAVED" | "APPLIED" | "INTERVIEW" | "OFFER" | "REJECTED" | "GHOSTED";
 
@@ -20,6 +21,10 @@ async function JobApplicationList() {
   });
   const jobApplications: JobApplication[] = await response.json();
 
+  if (jobApplications.length === 0) {
+    return <p className="mt-6">No Job Applications yet.</p>;
+  }
+
   return (
       <ul className="mt-6 space-y-2">
         {jobApplications.map((jobApplication) => (
@@ -35,7 +40,12 @@ async function JobApplicationList() {
 export default function Home() {
   return (
       <main className="mx-auto max-w-4xl p-8">
-        <h1 className="text-3xl font-bold">Job Applications</h1>
+        <div className="flex items-center justify-between">
+          <h1 className="text-3xl font-bold">Job Applications</h1>
+          <Link href="/applications/new" className="rounded bg-blue-600 px-4 py-2 text-white">
+            Add Job Application
+          </Link>
+        </div>
         <Suspense fallback={<p>Loading...</p>}>
           <JobApplicationList />
         </Suspense>

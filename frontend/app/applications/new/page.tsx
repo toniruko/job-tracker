@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import Link from "next/link";
 
 async function createJobApplication(formData: FormData) {
     "use server";
@@ -27,6 +28,7 @@ async function createJobApplication(formData: FormData) {
 export default function NewJobApplicationPage() {
     return (
         <form action={createJobApplication} className="mx-auto max-w-xl space-y-4 p-8">
+            <h1 className="text-3xl font-bold">New Job Application</h1>
             <label className="block">
                 Company
                 <input name="company" required className="mt-1 w-full rounded border p-2" />
@@ -66,9 +68,14 @@ export default function NewJobApplicationPage() {
                 Last Response Date
                 <input name="lastResponseDate" type="date" className="mt-1 w-full rounded border p-2" />
             </label>
-            <button type="submit" className="rounded bg-blue-600 px-4 py-2 text-white">
-                Save
-            </button>
+            <div className="flex gap-2">
+                <button type="submit" className="rounded bg-blue-600 px-4 py-2 text-white">
+                    Save
+                </button>
+                <Link href="/" className="px-4 py-2">
+                    Cancel
+                </Link>
+            </div>
         </form>
     )
 }
